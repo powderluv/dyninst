@@ -102,6 +102,7 @@ class InstructionDecoderImpl
         std::vector<Operand> m_Operands;
         std::vector<Instruction::CFT> m_CFT_Targets;
         std::string m_Mnemonic;
+        entryID m_EntryID{e_No_Entry};
 
 };
 
