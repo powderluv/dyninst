@@ -38,6 +38,9 @@
 #include "Instruction.h"
 #include "InstructionDecoder.h"
 
+#include <string>
+#include <utility>
+
 namespace Dyninst
 {
 namespace InstructionAPI
@@ -76,8 +79,29 @@ class InstructionDecoderImpl
         boost::shared_ptr<Instruction> makeInstruction(entryID opcode, const char* mnem, unsigned int decodedSize,
                                      const unsigned char* raw);
 
+        template<typename... Args>
+        void add_operand(Args... args) {
+          m_Operands.emplace_back(args...);
+        }
+
+        template<typename... Args>
+        void add_cft_target(Args... args) {
+          m_CFT_Targets.emplace_back(args...);
+        }
+
+        static constexpr bool CFT_CALL = true;
+        static constexpr bool CFT_READ = true;
+        static constexpr bool CFT_WRITTEN = true;
+        static constexpr bool CFT_INDIRECT = true;
+        static constexpr bool CFT_CONDITIONAL = true;
+        static constexpr bool CFT_FALLTHROUGH = true;
+        static constexpr bool OP_IMPLICIT = true;
+
         Operation m_Operation;
         Architecture m_Arch;
+        std::vector<Operand> m_Operands;
+        std::vector<Instruction::CFT> m_CFT_Targets;
+        std::string m_Mnemonic;
 
 };
 
